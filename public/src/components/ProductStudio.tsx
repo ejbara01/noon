@@ -235,23 +235,23 @@ export default function ProductStudio({ categories, selectedCategory, onSelectCa
 
             <div className="text-sm text-white/70">
               <span className="mb-2 block">اختر النوع</span>
-              <div className="grid gap-2 rounded-2xl border border-white/10 bg-white/5 p-3">
+              <div className="grid gap-2 rounded-2xl border border-white/10 bg-white/5 p-3 sm:grid-cols-2">
                 {currentOptions.map((option) => (
                   <button
                     key={option}
                     type="button"
                     onClick={() => setSelectedOption(option)}
-                    className={`rounded-xl px-3 py-2 text-right text-sm transition ${selectedOption === option ? 'bg-noon-sand text-[#1B1B1B]' : 'bg-white/10 text-white hover:bg-white/20'}`}
+                    className={`rounded-2xl px-4 py-3 text-right text-sm transition ${selectedOption === option ? 'bg-noon-sand text-[#1B1B1B]' : 'bg-white/10 text-white hover:bg-white/20'}`}
                   >
                     {option}
                   </button>
                 ))}
               </div>
-              <p className="mt-2 text-xs text-white/50">يمكنك تغيير الفئة والنوع من هنا مباشرة داخل الاستوديو.</p>
+              <p className="mt-3 text-xs text-white/55">يمكنك تغيير الفئة والنوع من هنا مباشرة داخل الاستوديو.</p>
             </div>
           </div>
 
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <label className="text-sm text-white/70">
               <span className="mb-2 block">اختر اللون</span>
               <select
@@ -306,7 +306,7 @@ export default function ProductStudio({ categories, selectedCategory, onSelectCa
             </div>
           </label>
 
-          <div className="mt-6 grid gap-4">
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <label className="text-sm text-white/70">
               <span className="mb-2 block">الاسم</span>
               <input
@@ -325,7 +325,7 @@ export default function ProductStudio({ categories, selectedCategory, onSelectCa
                 placeholder="مثال: 0912345678"
               />
             </label>
-            <label className="text-sm text-white/70">
+            <label className="text-sm text-white/70 sm:col-span-2">
               <span className="mb-2 block">ملاحظات خاصة</span>
               <textarea
                 value={customerNote}
@@ -336,12 +336,12 @@ export default function ProductStudio({ categories, selectedCategory, onSelectCa
             </label>
           </div>
 
-          <div className="mt-7 flex flex-col gap-3 rounded-3xl bg-white p-5 text-noon-ink md:flex-row md:items-center md:justify-between">
-            <div>
+          <div className="mt-7 grid gap-4 rounded-3xl bg-white p-5 text-noon-ink md:grid-cols-[1.2fr_auto] md:items-center">
+            <div className="space-y-1">
               <p className="text-sm text-noon-brown/70">المختار:</p>
               <p className="font-bold">{category} / {selectedOption}</p>
               <p className="text-sm text-noon-brown/70">{selectedColor} • {selectedSize} • {selectedFabric}</p>
-              <p className="mt-1 text-sm font-semibold text-[#25D366]">السعر التقريبي: {estimatedPrice}</p>
+              <p className="text-sm font-semibold text-[#25D366]">السعر التقريبي: {estimatedPrice}</p>
             </div>
             <button type="submit" disabled={submittingOrder} className="rounded-full bg-[#25D366] px-6 py-3 font-bold text-white transition disabled:cursor-not-allowed disabled:opacity-70">
               {submittingOrder ? 'جارٍ الإرسال…' : 'طلب عبر واتساب'}
