@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://static.figma.com/font/Cairo_slnt_wght__1') format('woff2');
+}
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('https://static.figma.com/font/Cairo_slnt_wght__1') format('woff2');
+}
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://static.figma.com/font/Tajawal-Regular_1') format('woff2');
+}
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('https://static.figma.com/font/Tajawal-Bold_1') format('woff2');
+}
+
+@theme {
+  --font-sans: 'Cairo', 'Tajawal', system-ui, sans-serif;
+  --font-display: 'Tajawal', 'Cairo', system-ui, sans-serif;
+  --color-noon-cream: #F7F2EA;
+  --color-noon-sand: #B88A5A;
+  --color-noon-brown: #4A2E1F;
+  --color-noon-ink: #1B1B1B;
+}
+
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: #1B1B1B; }
+::selection { background: rgba(184,138,90,.28); }
+section[id] { scroll-margin-top: 96px; }
+
+@keyframes float-soft { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+@keyframes fade-up { from{opacity:0; transform:translateY(22px)} to{opacity:1; transform:translateY(0)} }
+.animate-fade-up { animation: fade-up .8s ease both; }
+.float-soft { animation: float-soft 6s ease-in-out infinite; }
