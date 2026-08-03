@@ -47,8 +47,14 @@ const sectionDetails: Record<string, { summary: string; items: string[] }> = {
 
 export default function Sections({ categories, selectedSection, onSelectSection }: SectionsProps) {
   const detailsRef = useRef<HTMLElement>(null)
+  const initialScrollGuard = useRef(true)
 
   useEffect(() => {
+    if (initialScrollGuard.current) {
+      initialScrollGuard.current = false
+      return
+    }
+
     detailsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }, [selectedSection])
 
