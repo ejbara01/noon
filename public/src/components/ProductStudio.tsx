@@ -182,8 +182,8 @@ export default function ProductStudio({ categories, selectedCategory, onSelectCa
   }
 
   return (
-    <section className="bg-[#1B1B1B] px-5 py-24 text-white lg:px-8">
-      <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.9fr_1.1fr]">
+    <section className="bg-[#1B1B1B] px-5 py-24 text-white lg:px-8 overflow-x-hidden">
+      <div className="mx-auto grid w-full max-w-7xl gap-10 lg:grid-cols-[.9fr_1.1fr]">
         <div>
           <p className="text-noon-sand">صفحة المنتج</p>
           <h2 className="mt-3 font-display text-5xl font-bold">استوديو تخصيص الطلب</h2>
@@ -207,7 +207,7 @@ export default function ProductStudio({ categories, selectedCategory, onSelectCa
                 key={i}
                 src={i}
                 alt={`صورة منتج مخصصة ${idx + 1}`}
-                className="h-40 rounded-3xl bg-white object-cover object-top"
+                className="h-40 w-full rounded-3xl bg-white object-cover object-top"
               />
             ))}
           </div>
@@ -252,12 +252,12 @@ export default function ProductStudio({ categories, selectedCategory, onSelectCa
           </div>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            <label className="text-sm text-white/70">
+            <label className="min-w-0 text-sm text-white/70">
               <span className="mb-2 block">اختر اللون</span>
               <select
                 value={selectedColor}
                 onChange={(event) => setSelectedColor(event.target.value)}
-                className="w-full rounded-2xl border border-white/10 bg-white/10 px-4 py-4 outline-none transition focus:border-noon-sand"
+                className="w-full rounded-2xl border border-white/10 bg-white/10 px-4 py-4 outline-none transition focus:border-noon-sand min-w-0"
               >
                 {currentColors.map((color) => (
                   <option key={color} value={color} className="bg-[#1B1B1B] text-white">
@@ -337,13 +337,13 @@ export default function ProductStudio({ categories, selectedCategory, onSelectCa
           </div>
 
           <div className="mt-7 grid gap-4 rounded-3xl bg-white p-5 text-noon-ink md:grid-cols-[1.2fr_auto] md:items-center">
-            <div className="space-y-1">
+            <div className="space-y-1 min-w-0">
               <p className="text-sm text-noon-brown/70">المختار:</p>
-              <p className="font-bold">{category} / {selectedOption}</p>
-              <p className="text-sm text-noon-brown/70">{selectedColor} • {selectedSize} • {selectedFabric}</p>
+              <p className="font-bold truncate">{category} / {selectedOption}</p>
+              <p className="text-sm text-noon-brown/70 truncate">{selectedColor} • {selectedSize} • {selectedFabric}</p>
               <p className="text-sm font-semibold text-[#25D366]">السعر التقريبي: {estimatedPrice}</p>
             </div>
-            <button type="submit" disabled={submittingOrder} className="rounded-full bg-[#25D366] px-6 py-3 font-bold text-white transition disabled:cursor-not-allowed disabled:opacity-70">
+            <button type="submit" disabled={submittingOrder} className="rounded-full bg-[#25D366] px-6 py-3 font-bold text-white transition disabled:cursor-not-allowed disabled:opacity-70 min-w-0">
               {submittingOrder ? 'جارٍ الإرسال…' : 'طلب عبر واتساب'}
             </button>
           </div>
