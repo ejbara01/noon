@@ -39,7 +39,7 @@ function HomePage() {
   }, [])
 
   return (
-    <main dir="rtl" className="min-h-screen overflow-x-hidden bg-white font-sans text-noon-ink">
+    <main dir="rtl" className="min-h-screen overflow-x-hidden bg-white font-sans text-noon-ink min-w-0">
       <Header />
       <Hero />
       <Sections categories={categories} selectedSection={selectedCategory} onSelectSection={setSelectedCategory} />

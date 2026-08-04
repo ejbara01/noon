@@ -183,7 +183,7 @@ export default function ProductStudio({ categories, selectedCategory, onSelectCa
 
   return (
     <section className="bg-[#1B1B1B] px-5 py-24 text-white lg:px-8 overflow-x-hidden">
-      <div className="mx-auto grid w-full max-w-7xl gap-10 lg:grid-cols-[.9fr_1.1fr]">
+      <div className="mx-auto grid w-full max-w-full gap-10 grid-cols-1 lg:grid-cols-2">
         <div>
           <p className="text-noon-sand">صفحة المنتج</p>
           <h2 className="mt-3 font-display text-5xl font-bold">استوديو تخصيص الطلب</h2>
@@ -201,7 +201,7 @@ export default function ProductStudio({ categories, selectedCategory, onSelectCa
               <span className="font-semibold">النوع المختار:</span> {selectedOption || 'اختر نوعًا'}
             </div>
           </div>
-          <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-1">
             {[abayaImage, pajamasImage, suitsImage].map((i, idx) => (
               <img
                 key={i}
@@ -296,11 +296,11 @@ export default function ProductStudio({ categories, selectedCategory, onSelectCa
                 </option>
               ))}
             </select>
-            <div className="mt-4 flex items-center gap-3 overflow-x-auto">
+            <div className="mt-4 flex flex-wrap items-center gap-3 overflow-x-auto">
               {currentFabrics.map((fabric) => (
-                <div key={fabric} className="flex items-center gap-3 rounded-3xl border border-white/10 bg-white/10 px-3 py-2">
+                <div key={fabric} className="flex min-w-0 items-center gap-3 rounded-3xl border border-white/10 bg-white/10 px-3 py-2">
                   <span className={`h-10 w-10 rounded-3xl ${fabricPreviewStyles[fabric] ?? 'bg-[#ffffff]'}`} />
-                  <span className="text-sm">{fabric}</span>
+                  <span className="text-sm truncate">{fabric}</span>
                 </div>
               ))}
             </div>
@@ -336,7 +336,7 @@ export default function ProductStudio({ categories, selectedCategory, onSelectCa
             </label>
           </div>
 
-          <div className="mt-7 grid gap-4 rounded-3xl bg-white p-5 text-noon-ink md:grid-cols-[1.2fr_auto] md:items-center">
+          <div className="mt-7 grid gap-4 rounded-3xl bg-white p-5 text-noon-ink md:grid-cols-[1.2fr_auto] md:items-center min-w-0">
             <div className="space-y-1 min-w-0">
               <p className="text-sm text-noon-brown/70">المختار:</p>
               <p className="font-bold truncate">{category} / {selectedOption}</p>
